@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ko" class=""><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dawnway — 랜딩페이지, AI가 자동으로 만들고 배포까지</title>
+  <meta name="description" content="몇 가지 정보만 입력하면 AI가 랜딩페이지를 자동 제작하고, 빌더로 수정 후 자동 배포 및 URL 전달까지 도와드립니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Noto Sans KR', 'Apple SD Gothic Neo', 'sans-serif'] },
+          boxShadow: {
+            soft: '0 18px 50px rgba(2, 6, 23, 0.10)',
+            lift: '0 12px 30px rgba(2, 6, 23, 0.12)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root{
+      --primary-color:#3B82F6;
+      --secondary-color:#1E40AF;
+      --tertiary-color:#DBEAFE;
+
+      --ink:#0B1220;
+      --muted:#475569;
+      --line:rgba(15, 23, 42, 0.10);
+      --surface:#ffffff;
+    }
+    html, body { height: 100%; }
+    body { background: #F7FAFF; }
+
+    .hero-aurora{
+      position: relative;
+      isolation: isolate;
+    }
+    .hero-aurora::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      z-index:-1;
+      background:
+        radial-gradient(900px 420px at 50% -10%, rgba(59,130,246,0.22), rgba(59,130,246,0) 60%),
+        radial-gradient(700px 360px at 90% 10%, rgba(30,64,175,0.16), rgba(30,64,175,0) 55%),
+        linear-gradient(180deg, rgba(219,234,254,0.55), rgba(247,250,255,0));
+      filter: saturate(1.05);
+    }
+
+    .grid-sheen{
+      background-image:
+        linear-gradient(to right, rgba(15,23,42,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15,23,42,0.05) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(380px 260px at 50% 40%, rgba(0,0,0,0.65), rgba(0,0,0,0));
+      -webkit-mask-image: radial-gradient(380px 260px at 50% 40%, rgba(0,0,0,0.65), rgba(0,0,0,0));
+    }
+
+    .focus-ring:focus{
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(59,130,246,0.22);
+      border-color: rgba(59,130,246,0.65);
+    }
+
+    .reduce-motion * { scroll-behavior: auto !important; }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans KR, Apple SD Gothic Neo, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.-bottom-1{bottom:-0.25rem}.-top-2{top:-0.5rem}.bottom-4{bottom:1rem}.right-4{right:1rem}.top-0{top:0px}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mt-1{margin-top:0.25rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-20{height:5rem}.h-3{height:0.75rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-72{height:18rem}.h-8{height:2rem}.h-9{height:2.25rem}.min-h-full{min-height:100%}.w-11{width:2.75rem}.w-12{width:3rem}.w-2{width:0.5rem}.w-20{width:5rem}.w-28{width:7rem}.w-4{width:1rem}.w-40{width:10rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.resize-y{resize:vertical}.list-disc{list-style-type:disc}.list-none{list-style-type:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[28px\]{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\[var\(--line\)\]{border-color:var(--line)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.bg-\[var\(--primary-color\)\]{background-color:var(--primary-color)}.bg-\[var\(--tertiary-color\)\]{background-color:var(--tertiary-color)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/10{background-color:rgb(15 23 42 / 0.1)}.bg-slate-900\/15{background-color:rgb(15 23 42 / 0.15)}.bg-slate-900\/20{background-color:rgb(15 23 42 / 0.2)}.bg-slate-900\/35{background-color:rgb(15 23 42 / 0.35)}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-slate-900\/65{background-color:rgb(15 23 42 / 0.65)}.bg-slate-900\/70{background-color:rgb(15 23 42 / 0.7)}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/70{background-color:rgb(255 255 255 / 0.7)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-\[linear-gradient\(180deg\2c rgba\(219\2c 234\2c 254\2c 0\.55\)\2c rgba\(255\2c 255\2c 255\2c 1\)\)\]{background-image:linear-gradient(180deg,rgba(219,234,254,0.55),rgba(255,255,255,1))}.bg-\[linear-gradient\(180deg\2c rgba\(219\2c 234\2c 254\2c 0\.65\)\2c rgba\(255\2c 255\2c 255\2c 1\)\)\]{background-image:linear-gradient(180deg,rgba(219,234,254,0.65),rgba(255,255,255,1))}.bg-\[linear-gradient\(180deg\2c rgba\(219\2c 234\2c 254\2c 0\.8\)\2c rgba\(255\2c 255\2c 255\2c 1\)\)\]{background-image:linear-gradient(180deg,rgba(219,234,254,0.8),rgba(255,255,255,1))}.bg-\[linear-gradient\(180deg\2c rgba\(255\2c 255\2c 255\2c 1\)\2c rgba\(219\2c 234\2c 254\2c 0\.65\)\)\]{background-image:linear-gradient(180deg,rgba(255,255,255,1),rgba(219,234,254,0.65))}.object-contain{object-fit:contain}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pl-5{padding-left:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.font-sans{font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans KR, Apple SD Gothic Neo, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.text-\[var\(--ink\)\]{color:var(--ink)}.text-\[var\(--secondary-color\)\]{color:var(--secondary-color)}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-soft{--tw-shadow:0 18px 50px rgba(2, 6, 23, 0.10);--tw-shadow-colored:0 18px 50px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-shadow{transition-property:box-shadow;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:shadow-lift:hover{--tw-shadow:0 12px 30px rgba(2, 6, 23, 0.12);--tw-shadow-colored:0 12px 30px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:brightness-95:hover{--tw-brightness:brightness(.95);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.focus\:not-sr-only:focus{position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:normal}.focus\:fixed:focus{position:fixed}.focus\:left-4:focus{left:1rem}.focus\:top-4:focus{top:1rem}.focus\:z-50:focus{z-index:50}.focus\:rounded-xl:focus{border-radius:0.75rem}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:px-4:focus{padding-left:1rem;padding-right:1rem}.focus\:py-2:focus{padding-top:0.5rem;padding-bottom:0.5rem}.focus\:shadow-soft:focus{--tw-shadow:0 18px 50px rgba(2, 6, 23, 0.10);--tw-shadow-colored:0 18px 50px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus-visible\:ring-4:focus-visible{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus-visible\:ring-blue-200:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(191 219 254 / var(--tw-ring-opacity, 1))}.focus-visible\:ring-slate-200:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(226 232 240 / var(--tw-ring-opacity, 1))}.group[open] .group-open\:rotate-180{--tw-rotate:180deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:flex{display:flex}.sm\:inline-flex{display:inline-flex}.sm\:w-fit{width:-moz-fit-content;width:fit-content}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:mt-14{margin-top:3.5rem}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:p-8{padding:2rem}.md\:py-24{padding-top:6rem;padding-bottom:6rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:text-6xl{font-size:3.75rem;line-height:1}}</style></head>
+
+<body class="font-sans text-slate-900 antialiased">
+  <a href="#apply" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-white focus:shadow-soft">
+    신청 폼으로 건너뛰기
+  </a>
+
+  <!-- Top bar (minimal, conversion-safe) -->
+  <header class="sticky top-0 z-40 border-b border-[var(--line)] bg-white/70 backdrop-blur">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex items-center justify-between py-3">
+        <div class="flex items-center gap-3">
+          <div class="h-9 w-9 rounded-xl border border-[var(--line)] bg-white shadow-sm grid place-items-center overflow-hidden">
+            <img src="./img/1773132666686-dvr9kko.png" alt="dawnway 로고" class="h-8 w-8 object-contain">
+          </div>
+          <div class="leading-tight">
+            <p class="text-sm font-semibold tracking-tight text-[var(--ink)]">dawnway</p>
+            <p class="text-xs text-slate-500">AI 랜딩페이지 자동 제작 · 수정 · 배포</p>
+          </div>
+        </div>
+
+        <button type="button" class="hidden sm:inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold text-white bg-[var(--primary-color)] shadow-sm hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-200" data-scroll="#apply">
+          테스터 신청
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero-aurora overflow-hidden">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="relative py-14 md:py-24">
+          <div class="absolute inset-x-0 -top-2 h-72 grid-sheen pointer-events-none"></div>
+
+          <div class="mx-auto max-w-3xl text-center">
+            <p class="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white/70 px-4 py-2 text-xs font-semibold text-slate-700">
+              <span class="h-2 w-2 rounded-full bg-[var(--primary-color)]"></span>
+              테스터 모집: 빠르게 만든 뒤, 내 손으로 고급스럽게 다듬기
+            </p>
+
+            <h1 class="mt-6 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-[var(--ink)]">
+              랜딩페이지, <span class="relative whitespace-nowrap">
+                <span class="absolute inset-x-0 -bottom-1 h-3 rounded-full bg-[var(--tertiary-color)]"></span>
+                <span class="relative">AI가 자동으로 만들고 배포까지</span>
+              </span>
+            </h1>
+
+            <p class="mt-5 text-base md:text-lg text-slate-600 leading-relaxed">
+              몇 가지 정보만 입력하면 초안 생성 → 빌더로 수정 → 자동 배포 → URL 전달까지.
+              외주 견적 고민 없이, 바로 실험 가능한 페이지를 얻으세요.
+            </p>
+
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-600">
+              <span class="inline-flex items-center gap-2 rounded-full bg-white/70 border border-[var(--line)] px-3 py-2">
+                <svg class="h-4 w-4 text-[var(--secondary-color)]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M20 7L10 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                무료로 신청
+              </span>
+              <span class="inline-flex items-center gap-2 rounded-full bg-white/70 border border-[var(--line)] px-3 py-2">
+                <svg class="h-4 w-4 text-[var(--secondary-color)]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 8v4l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="2"></path>
+                </svg>
+                1분 내 완료
+              </span>
+              <span class="inline-flex items-center gap-2 rounded-full bg-white/70 border border-[var(--line)] px-3 py-2">
+                <svg class="h-4 w-4 text-[var(--secondary-color)]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2l7 4v6c0 5-3 9-7 10-4-1-7-5-7-10V6l7-4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+                </svg>
+                정보는 안내 연락에만 사용
+              </span>
+            </div>
+          </div>
+
+          <!-- Hero Form (Top-down, no split) -->
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Pain Points -->
+    <section class="py-14 md:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-3xl">
+          <h2 class="text-2xl md:text-4xl font-semibold tracking-tight text-[var(--ink)]">
+            랜딩페이지가 필요할수록, 제작은 더 번거로워집니다
+          </h2>
+          <p class="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">
+            “빨리 만들어 실험해야” 하는데, 견적/수정/배포/SEO까지 걸리는 시간이 발목을 잡습니다.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-3xl border border-[var(--line)] bg-white p-6 shadow-sm">
+            <div class="flex items-center gap-3">
+              <div class="h-11 w-11 rounded-2xl bg-slate-900 text-white grid place-items-center shadow-sm">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  <path d="M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="2"></path>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-slate-900">외주는 비싸고 느림</h3>
+            </div>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+              예산이 애매할수록 의사결정이 늦어지고, 첫 결과물이 나오기까지 시간이 길어집니다.
+            </p>
+          </div>
+
+          <div class="rounded-3xl border border-[var(--line)] bg-white p-6 shadow-sm">
+            <div class="flex items-center gap-3">
+              <div class="h-11 w-11 rounded-2xl bg-[var(--tertiary-color)] text-[var(--secondary-color)] grid place-items-center shadow-sm">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 7h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  <path d="M4 12h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  <path d="M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-slate-900">수정이 생각보다 어렵다</h3>
+            </div>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+              한 번 만든 뒤 “문구/섹션/순서”를 바꾸는 순간, 다시 손이 많이 갑니다.
+            </p>
+          </div>
+
+          <div class="rounded-3xl border border-[var(--line)] bg-white p-6 shadow-sm">
+            <div class="flex items-center gap-3">
+              <div class="h-11 w-11 rounded-2xl bg-white border border-[var(--line)] text-slate-900 grid place-items-center shadow-sm">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  <path d="M8 5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  <path d="M5 22h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  <path d="M7 22V12a5 5 0 0 1 10 0v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-slate-900">배포/SEO가 마무리를 막음</h3>
+            </div>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+              제작이 끝나도 올려야 하고, 검색 노출도 챙겨야 합니다. “끝”이 계속 미뤄집니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section id="benefits" class="py-14 md:py-24 bg-white border-y border-[var(--line)]">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-3xl">
+          <h2 class="text-2xl md:text-4xl font-semibold tracking-tight text-[var(--ink)]">
+            필요한 건 기능이 아니라, 완성까지의 속도입니다
+          </h2>
+          <p class="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">
+            dawnway는 “초안 생성”에서 끝나지 않고, 수정과 배포까지 이어지는 흐름을 제공합니다.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="group rounded-3xl border border-[var(--line)] bg-[linear-gradient(180deg,rgba(219,234,254,0.55),rgba(255,255,255,1))] p-6 shadow-sm hover:shadow-lift transition-shadow">
+            <div class="h-12 w-12 rounded-2xl bg-white border border-[var(--line)] grid place-items-center text-[var(--secondary-color)]">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2l9 5-9 5-9-5 9-5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+                <path d="M3 7v10l9 5 9-5V7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+                <path d="M12 12v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-slate-900">랜딩페이지 자동 제작</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">몇 가지 정보를 입력하면 AI가 랜딩페이지를 자동으로 제작해 줘요</p>
+          </div>
+
+          <div class="group rounded-3xl border border-[var(--line)] bg-white p-6 shadow-sm hover:shadow-lift transition-shadow">
+            <div class="h-12 w-12 rounded-2xl bg-[var(--tertiary-color)] grid place-items-center text-[var(--secondary-color)]">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 20h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-slate-900">빌더를 통한 수정</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">AI가 만든 걸로 끝나는 게 아닌, 내 손으로 내용 및 디자인을 수정해요</p>
+          </div>
+
+          <div class="group rounded-3xl border border-[var(--line)] bg-white p-6 shadow-sm hover:shadow-lift transition-shadow">
+            <div class="h-12 w-12 rounded-2xl bg-white border border-[var(--line)] grid place-items-center text-slate-900">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 16l4-4-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="2"></path>
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-slate-900">자동 배포 및 URL 전달</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">평생 무료 서버에 자동으로 배포하고 제작한 랜딩페이지의 URL을 전달해요</p>
+          </div>
+
+          <div class="group rounded-3xl border border-[var(--line)] bg-white p-6 shadow-sm hover:shadow-lift transition-shadow">
+            <div class="h-12 w-12 rounded-2xl bg-[var(--tertiary-color)] grid place-items-center text-[var(--secondary-color)]">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 1 0-7l1-1a5 5 0 0 1 7 7l-1 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M14 11a5 5 0 0 1 0 7l-1 1a5 5 0 0 1-7-7l1-1" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-slate-900">SEO 최적화 가이드</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">가이드를 따라하면 검색 사이트에 내 페이지가 노출돼요</p>
+          </div>
+        </div>
+
+        <div class="mt-10 rounded-3xl border border-[var(--line)] bg-[var(--tertiary-color)] p-6 sm:p-7">
+          <div class="flex flex-col gap-3">
+            <p class="text-sm font-semibold text-[var(--secondary-color)]">핵심은 단순합니다</p>
+            <p class="text-base sm:text-lg text-slate-800 leading-relaxed">
+              “완벽한 첫 버전”이 아니라, <span class="font-semibold text-slate-900">빨리 만들고 빠르게 개선</span>할 수 있는 페이지가 필요합니다.
+              dawnway는 그 흐름을 끊기지 않게 연결합니다.
+            </p>
+            <button type="button" class="mt-1 inline-flex w-full sm:w-fit items-center justify-center rounded-2xl bg-[var(--primary-color)] px-5 py-3 text-sm font-semibold text-white shadow-md hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-200" data-scroll="#apply-2">
+              지금 바로 테스터 신청
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="py-14 md:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-3xl">
+          <h2 class="text-2xl md:text-4xl font-semibold tracking-tight text-[var(--ink)]">
+            4단계로, 제작부터 URL까지
+          </h2>
+          <p class="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">
+            복잡한 설정을 줄이고, “만들고 고치고 올리는” 작업만 남깁니다.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="rounded-3xl border border-[var(--line)] bg-white p-6 shadow-sm">
+            <div class="flex items-start gap-4">
+              <div class="shrink-0 h-11 w-11 rounded-2xl bg-slate-900 text-white grid place-items-center text-sm font-semibold">01</div>
+              <div>
+                <h3 class="font-semibold text-slate-900">정보 입력</h3>
+                <p class="mt-2 text-sm text-slate-600 leading-relaxed">목표와 내용만 간단히 작성하면, 초안을 만들 준비가 끝납니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-[var(--line)] bg-white p-6 shadow-sm">
+            <div class="flex items-start gap-4">
+              <div class="shrink-0 h-11 w-11 rounded-2xl bg-[var(--tertiary-color)] text-[var(--secondary-color)] grid place-items-center text-sm font-semibold">02</div>
+              <div>
+                <h3 class="font-semibold text-slate-900">AI 초안 생성</h3>
+                <p class="mt-2 text-sm text-slate-600 leading-relaxed">섹션 흐름과 카피를 기반으로, 바로 쓸 수 있는 초안을 뽑아냅니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-[var(--line)] bg-white p-6 shadow-sm">
+            <div class="flex items-start gap-4">
+              <div class="shrink-0 h-11 w-11 rounded-2xl bg-white border border-[var(--line)] text-slate-900 grid place-items-center text-sm font-semibold">03</div>
+              <div>
+                <h3 class="font-semibold text-slate-900">빌더로 수정</h3>
+                <p class="mt-2 text-sm text-slate-600 leading-relaxed">문구/섹션/디자인을 직접 다듬어, 내 브랜드에 맞게 맞춥니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-[var(--line)] bg-white p-6 shadow-sm">
+            <div class="flex items-start gap-4">
+              <div class="shrink-0 h-11 w-11 rounded-2xl bg-[var(--primary-color)] text-white grid place-items-center text-sm font-semibold">04</div>
+              <div>
+                <h3 class="font-semibold text-slate-900">자동 배포 + URL 전달</h3>
+                <p class="mt-2 text-sm text-slate-600 leading-relaxed">평생 무료 서버에 배포하고, 공유 가능한 URL로 바로 연결합니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 rounded-3xl border border-[var(--line)] bg-white p-6 sm:p-7 shadow-sm">
+          <div class="flex flex-col gap-3">
+            <p class="text-sm font-semibold text-slate-900">SEO 가이드는 이렇게 쓰입니다</p>
+            <ul class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm text-slate-600">
+              <li class="rounded-2xl border border-[var(--line)] bg-slate-50 px-4 py-3">검색 노출을 위한 제목/설명 점검</li>
+              <li class="rounded-2xl border border-[var(--line)] bg-slate-50 px-4 py-3">구조(섹션/헤딩) 정리</li>
+              <li class="rounded-2xl border border-[var(--line)] bg-slate-50 px-4 py-3">속도/이미지/메타 기본 가이드</li>
+            </ul>
+            <p class="text-xs text-slate-500">가이드는 업종/목표에 맞춘 체크리스트 형태로 안내됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preview Gallery (Lightbox without images) -->
+    <section class="py-14 md:py-24 bg-white border-y border-[var(--line)]">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-3xl">
+          <h2 class="text-2xl md:text-4xl font-semibold tracking-tight text-[var(--ink)]">
+            구성 미리보기 (클릭하면 크게 볼 수 있어요)
+          </h2>
+          <p class="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">
+            템플릿처럼 똑같이 찍어내는 대신, 목표에 맞춰 섹션 흐름을 정리해 “전환”에 유리한 형태로 구성합니다.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <button type="button" class="group text-left rounded-3xl border border-[var(--line)] bg-white p-5 shadow-sm hover:shadow-lift transition-shadow focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-200" data-lightbox="open" data-template="A" aria-label="미리보기 A 열기">
+            <div class="rounded-2xl border border-[var(--line)] bg-[linear-gradient(180deg,rgba(219,234,254,0.8),rgba(255,255,255,1))] p-4">
+              <div class="h-3 w-20 rounded-full bg-slate-900/80"></div>
+              <div class="mt-3 h-2 w-40 rounded-full bg-slate-900/20"></div>
+              <div class="mt-4 grid grid-cols-3 gap-2">
+                <div class="h-14 rounded-xl bg-white border border-[var(--line)]"></div>
+                <div class="h-14 rounded-xl bg-white border border-[var(--line)]"></div>
+                <div class="h-14 rounded-xl bg-white border border-[var(--line)]"></div>
+              </div>
+              <div class="mt-3 h-10 rounded-xl bg-[var(--primary-color)]/15 border border-[var(--primary-color)]/20"></div>
+            </div>
+            <p class="mt-4 text-sm font-semibold text-slate-900">미리보기 A</p>
+            <p class="mt-1 text-sm text-slate-600">가장 빠른 신청 유도형(폼 우선)</p>
+          </button>
+
+          <button type="button" class="group text-left rounded-3xl border border-[var(--line)] bg-white p-5 shadow-sm hover:shadow-lift transition-shadow focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-200" data-lightbox="open" data-template="B" aria-label="미리보기 B 열기">
+            <div class="rounded-2xl border border-[var(--line)] bg-white p-4">
+              <div class="flex gap-2">
+                <div class="h-2 w-20 rounded-full bg-slate-900/70"></div>
+                <div class="h-2 w-12 rounded-full bg-slate-900/15"></div>
+              </div>
+              <div class="mt-4 grid grid-cols-2 gap-2">
+                <div class="h-20 rounded-xl bg-slate-50 border border-[var(--line)]"></div>
+                <div class="h-20 rounded-xl bg-slate-50 border border-[var(--line)]"></div>
+              </div>
+              <div class="mt-2 h-16 rounded-xl bg-[var(--tertiary-color)] border border-[var(--line)]"></div>
+              <div class="mt-3 h-10 rounded-xl bg-slate-900/10 border border-[var(--line)]"></div>
+            </div>
+            <p class="mt-4 text-sm font-semibold text-slate-900">미리보기 B</p>
+            <p class="mt-1 text-sm text-slate-600">혜택 카드 강조형(설명 최소화)</p>
+          </button>
+
+          <button type="button" class="group text-left rounded-3xl border border-[var(--line)] bg-white p-5 shadow-sm hover:shadow-lift transition-shadow focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-200" data-lightbox="open" data-template="C" aria-label="미리보기 C 열기">
+            <div class="rounded-2xl border border-[var(--line)] bg-[linear-gradient(180deg,rgba(255,255,255,1),rgba(219,234,254,0.65))] p-4">
+              <div class="h-2 w-28 rounded-full bg-slate-900/65"></div>
+              <div class="mt-3 h-2 w-40 rounded-full bg-slate-900/15"></div>
+              <div class="mt-4 space-y-2">
+                <div class="h-12 rounded-xl bg-white border border-[var(--line)]"></div>
+                <div class="h-12 rounded-xl bg-white border border-[var(--line)]"></div>
+                <div class="h-12 rounded-xl bg-white border border-[var(--line)]"></div>
+              </div>
+              <div class="mt-3 h-10 rounded-xl bg-[var(--primary-color)]/15 border border-[var(--primary-color)]/20"></div>
+            </div>
+            <p class="mt-4 text-sm font-semibold text-slate-900">미리보기 C</p>
+            <p class="mt-1 text-sm text-slate-600">FAQ/신뢰 요소 강화형(망설임 제거)</p>
+          </button>
+        </div>
+
+        <div class="mt-10 rounded-3xl border border-[var(--line)] bg-slate-50 p-6 sm:p-7">
+          <div class="flex flex-col gap-2">
+            <p class="text-sm font-semibold text-slate-900">테스터에게 드리는 기준</p>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              화려함보다 “읽히는 구조”와 “누를 이유(혜택)”에 집중합니다. 포인트 컬러는 CTA에만 집중시켜 전환을 돕습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-14 md:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-3xl">
+          <h2 class="text-2xl md:text-4xl font-semibold tracking-tight text-[var(--ink)]">
+            자주 묻는 질문
+          </h2>
+          <p class="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">
+            신청 전 가장 많이 망설이는 지점을 먼저 정리했습니다.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-4">
+          <details class="group rounded-3xl border border-[var(--line)] bg-white p-6 shadow-sm">
+            <summary class="cursor-pointer list-none">
+              <div class="flex items-center justify-between gap-4">
+                <p class="font-semibold text-slate-900">정말 “자동 제작”만으로 쓸 만한 페이지가 나오나요?</p>
+                <svg class="h-5 w-5 text-slate-500 group-open:rotate-180 transition-transform" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+              목표/대상/제안이 명확할수록 결과가 좋아집니다. 그리고 dawnway는 초안에서 끝나지 않고,
+              빌더로 문구/섹션을 직접 수정해 “내 서비스답게” 완성할 수 있게 설계했습니다.
+            </p>
+          </details>
+
+          <details class="group rounded-3xl border border-[var(--line)] bg-white p-6 shadow-sm">
+            <summary class="cursor-pointer list-none">
+              <div class="flex items-center justify-between gap-4">
+                <p class="font-semibold text-slate-900">배포 후 URL은 바로 공유할 수 있나요?</p>
+                <svg class="h-5 w-5 text-slate-500 group-open:rotate-180 transition-transform" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+              네. 제작한 페이지를 평생 무료 서버에 자동 배포하고, 공유 가능한 URL을 전달하는 흐름을 제공합니다.
+            </p>
+          </details>
+
+          <details class="group rounded-3xl border border-[var(--line)] bg-white p-6 shadow-sm">
+            <summary class="cursor-pointer list-none">
+              <div class="flex items-center justify-between gap-4">
+                <p class="font-semibold text-slate-900">SEO는 어느 정도까지 지원되나요?</p>
+                <svg class="h-5 w-5 text-slate-500 group-open:rotate-180 transition-transform" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+              “검색에 노출되기 위한 기본 체크리스트” 형태로 가이드를 제공합니다.
+              제목/설명/구조 점검처럼 실수하기 쉬운 부분을 따라 할 수 있게 정리합니다.
+            </p>
+          </details>
+
+          <details class="group rounded-3xl border border-[var(--line)] bg-white p-6 shadow-sm">
+            <summary class="cursor-pointer list-none">
+              <div class="flex items-center justify-between gap-4">
+                <p class="font-semibold text-slate-900">이 서비스가 안 맞는 경우도 있나요?</p>
+                <svg class="h-5 w-5 text-slate-500 group-open:rotate-180 transition-transform" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+            </summary>
+            <div class="mt-3 text-sm text-slate-600 leading-relaxed space-y-2">
+              <p>아래에 해당한다면, 테스터 경험이 기대보다 덜할 수 있어요.</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>픽셀 단위의 완벽한 커스텀 개발이 꼭 필요할 때</li>
+                <li>콘텐츠(문구/구성)가 전혀 준비되지 않아 방향부터 컨설팅이 필요한 단계일 때</li>
+                <li>아주 복잡한 기능(로그인/결제/대규모 DB)이 랜딩 안에 필수일 때</li>
+              </ul>
+              <p>그럼에도 “빠른 검증용 페이지”가 필요하다면 dawnway가 특히 잘 맞습니다.</p>
+            </div>
+          </details>
+
+          <details class="group rounded-3xl border border-[var(--line)] bg-white p-6 shadow-sm">
+            <summary class="cursor-pointer list-none">
+              <div class="flex items-center justify-between gap-4">
+                <p class="font-semibold text-slate-900">개인정보는 어떻게 처리되나요?</p>
+                <svg class="h-5 w-5 text-slate-500 group-open:rotate-180 transition-transform" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+              신청 폼에 입력한 정보는 테스터 프로그램 안내 및 연락 목적 외에는 사용하지 않는 것을 원칙으로 합니다.
+              문의는 <a class="underline underline-offset-4 hover:text-slate-700" href="mailto:cnksncks0411@naver.com">cnksncks0411@naver.com</a> 로 주세요.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Form -->
+    <section class="py-14 md:py-24 bg-white border-t border-[var(--line)]">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-3xl">
+          <h2 class="text-2xl md:text-4xl font-semibold tracking-tight text-[var(--ink)]">
+            지금, 가장 빠른 버전으로 시작하세요
+          </h2>
+          <p class="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">
+            “완벽하게 만들고 시작”이 아니라, “시작하고 개선”이 가능한 랜딩이 필요하다면 테스터로 참여해 주세요.
+          </p>
+        </div>
+
+        <div class="mt-10 rounded-[28px] border border-[var(--line)] bg-[linear-gradient(180deg,rgba(219,234,254,0.65),rgba(255,255,255,1))] p-5 sm:p-7 md:p-8 shadow-soft">
+          <div class="flex flex-col gap-2">
+            <p class="text-sm font-semibold text-[var(--secondary-color)]">무료 · 1분 내 신청 · 안내 연락만 드립니다</p>
+            <p class="text-sm text-slate-600">아래에 최소 정보만 남겨 주세요. 확인 후 이메일로 안내를 드립니다.</p>
+          </div>
+
+          <form id="apply-2" class="mt-6 grid grid-cols-1 gap-4" onsubmit="submitToSheet(event)">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <label class="block">
+                <span class="text-sm font-medium text-slate-800">이름</span>
+                <input name="이름" type="text" placeholder="홍길동" required="" class="focus-ring mt-2 w-full rounded-2xl border border-[var(--line)] bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm">
+              </label>
+
+              <label class="block">
+                <span class="text-sm font-medium text-slate-800">이메일</span>
+                <input name="이메일" type="email" placeholder="abcd@email.com" required="" class="focus-ring mt-2 w-full rounded-2xl border border-[var(--line)] bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm">
+              </label>
+            </div>
+
+            <label class="block">
+              <span class="text-sm font-medium text-slate-800">소개</span>
+              <textarea name="소개" placeholder="만들고자 하는 랜딩페이지에 대해 소개해 주세요" required="" rows="5" class="focus-ring mt-2 w-full resize-y rounded-2xl border border-[var(--line)] bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm"></textarea>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+              <button type="submit" class="w-full rounded-2xl bg-[var(--primary-color)] px-5 py-3.5 text-sm font-semibold text-white shadow-md hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-200">
+                테스터 신청 완료하기
+              </button>
+
+              <a href="mailto:cnksncks0411@naver.com" class="w-full inline-flex items-center justify-center rounded-2xl border border-[var(--line)] bg-white px-5 py-3.5 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-slate-200">
+                이메일로 문의하기
+              </a>
+            </div>
+
+            <p class="text-xs text-slate-500 leading-relaxed">
+              안내 메일이 보이지 않으면 스팸함도 확인해 주세요. 입력하신 정보는 테스터 연락 목적 외 사용하지 않습니다.
+            </p>
+          </form>
+        </div>
+
+        <footer class="mt-10 text-sm text-slate-500">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <p>© dawnway. All rights reserved.</p>
+            <p class="">Contact: <a class="underline underline-offset-4 hover:text-slate-700" href="mailto:cnksncks0411@naver.com">cnksncks0411@naver.com</a></p>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" data-lightbox="close"></div>
+
+    <div class="relative mx-auto flex min-h-full max-w-4xl items-center justify-center px-4 sm:px-6">
+      <div class="w-full rounded-3xl bg-white shadow-soft border border-[var(--line)] overflow-hidden">
+        <div class="flex items-center justify-between gap-4 border-b border-[var(--line)] px-5 sm:px-6 py-4">
+          <div>
+            <p id="lightboxTitle" class="text-sm font-semibold text-slate-900">미리보기</p>
+            <p class="text-xs text-slate-500">클릭한 구성 예시를 크게 확인하세요</p>
+          </div>
+          <button type="button" class="rounded-2xl border border-[var(--line)] bg-white px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-slate-200" data-lightbox="close" aria-label="모달 닫기">
+            닫기
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6">
+          <div id="lightboxBody" class="rounded-2xl border border-[var(--line)] bg-slate-50 p-4 sm:p-6">
+            <!-- injected -->
+          </div>
+          <p class="mt-4 text-xs text-slate-500">
+            실제 결과물은 입력한 정보(목표/오퍼/대상/톤)에 맞춰 구성됩니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Preview Mode badge -->
+  <div class="fixed bottom-4 right-4 z-50">
+    <div class="rounded-full border border-white/20 bg-slate-900/35 px-3 py-2 text-[11px] font-semibold tracking-wide text-white backdrop-blur">
+      Preview Mode
+    </div>
+  </div>
+
+  <script>
+    // Smooth scroll buttons (no CTA links needed)
+    (function(){
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) document.documentElement.classList.add('reduce-motion');
+
+      document.querySelectorAll('[data-scroll]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sel = btn.getAttribute('data-scroll');
+          const el = document.querySelector(sel);
+          if (!el) return;
+          el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+          const firstInput = el.querySelector('input, textarea, button');
+          if (firstInput) setTimeout(() => firstInput.focus({ preventScroll: true }), 250);
+        });
+      });
+    })();
+  </script>
+
+  <script>
+    // Lightbox (template previews)
+    (function(){
+      const modal = document.getElementById('lightbox');
+      const title = document.getElementById('lightboxTitle');
+      const body = document.getElementById('lightboxBody');
+
+      function renderTemplate(id){
+        const common = `
+          <div class="rounded-2xl border border-[var(--line)] bg-white p-5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="h-3 w-24 rounded-full bg-slate-900/80"></div>
+              <div class="h-7 w-24 rounded-xl bg-[var(--primary-color)]/15 border border-[var(--primary-color)]/20"></div>
+            </div>
+            <div class="mt-4 h-2 w-72 max-w-full rounded-full bg-slate-900/15"></div>
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="h-20 rounded-2xl bg-slate-50 border border-[var(--line)]"></div>
+              <div class="h-20 rounded-2xl bg-slate-50 border border-[var(--line)]"></div>
+              <div class="h-20 rounded-2xl bg-slate-50 border border-[var(--line)]"></div>
+            </div>
+            <div class="mt-4 h-12 rounded-2xl bg-[var(--primary-color)] text-white grid place-items-center text-sm font-semibold">CTA 영역</div>
+          </div>
+        `;
+
+        if (id === 'A') {
+          title.textContent = '미리보기 A — 신청 유도형(폼 우선)';
+          return `
+            <div class="space-y-4">
+              <div class="rounded-2xl border border-[var(--line)] bg-[linear-gradient(180deg,rgba(219,234,254,0.75),rgba(255,255,255,1))] p-5">
+                <p class="text-sm font-semibold text-slate-900">폴드 위: 헤드라인 + 짧은 설명 + 폼</p>
+                <p class="mt-2 text-sm text-slate-600">입력 마찰을 줄여 즉시 전환을 노립니다.</p>
+              </div>
+              ${common}
+            </div>
+          `;
+        }
+        if (id === 'B') {
+          title.textContent = '미리보기 B — 혜택 카드 강조형';
+          return `
+            <div class="space-y-4">
+              <div class="rounded-2xl border border-[var(--line)] bg-white p-5">
+                <p class="text-sm font-semibold text-slate-900">핵심: “기능”이 아니라 “결과 변화”를 카드로</p>
+                <p class="mt-2 text-sm text-slate-600">짧고 명확하게, 한 카드에 한 메시지.</p>
+              </div>
+              <div class="rounded-2xl border border-[var(--line)] bg-white p-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="rounded-2xl border border-[var(--line)] bg-slate-50 p-4">
+                    <div class="h-2 w-20 rounded-full bg-slate-900/70"></div>
+                    <div class="mt-3 h-2 w-40 rounded-full bg-slate-900/15"></div>
+                  </div>
+                  <div class="rounded-2xl border border-[var(--line)] bg-slate-50 p-4">
+                    <div class="h-2 w-20 rounded-full bg-slate-900/70"></div>
+                    <div class="mt-3 h-2 w-40 rounded-full bg-slate-900/15"></div>
+                  </div>
+                </div>
+                <div class="mt-4 h-12 rounded-2xl bg-[var(--primary-color)] text-white grid place-items-center text-sm font-semibold">CTA 영역</div>
+              </div>
+            </div>
+          `;
+        }
+        title.textContent = '미리보기 C — 망설임 제거형(FAQ/신뢰 강화)';
+        return `
+          <div class="space-y-4">
+            <div class="rounded-2xl border border-[var(--line)] bg-[var(--tertiary-color)] p-5">
+              <p class="text-sm font-semibold text-slate-900">FAQ/안심 문구를 전진 배치</p>
+              <p class="mt-2 text-sm text-slate-600">개인정보, 수정 난이도, 배포/SEO 질문을 선제적으로 해소합니다.</p>
+            </div>
+            ${common}
+          </div>
+        `;
+      }
+
+      function open(id){
+        body.innerHTML = renderTemplate(id);
+        modal.classList.remove('hidden');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+      function close(){
+        modal.classList.add('hidden');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-lightbox="open"]').forEach((btn) => {
+        btn.addEventListener('click', () => open(btn.getAttribute('data-template')));
+      });
+
+      modal.addEventListener('click', (e) => {
+        const target = e.target;
+        if (target && target.getAttribute && target.getAttribute('data-lightbox') === 'close') close();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) close();
+      });
+    })();
+  </script>
+
+  <script>
+    const SCRIPT_URL = 'TBD';
+    function submitToSheet(event) {
+      event.preventDefault();
+      const formData = new FormData(event.target);
+      fetch(SCRIPT_URL, { method: 'POST', body: formData })
+        .then(() => alert('신청이 완료되었습니다.'))
+        .catch(() => alert('오류가 발생했습니다.'));
+    }
+  </script>
+
+
+
+
+</body></html>
